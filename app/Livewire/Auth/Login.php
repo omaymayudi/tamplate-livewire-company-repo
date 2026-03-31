@@ -20,7 +20,7 @@ class Login extends Component
         return view('livewire.auth.login');
     }
 
-public function authenticate(): void
+ public function authenticate(): void
 {
     $this->validate([
         'login'    => 'required|string',
@@ -34,20 +34,14 @@ public function authenticate(): void
         return;
     }
 
-    // ✅ Hapus session()->regenerate() dari sini
-    // session()->regenerate(); ← HAPUS INI
-
     $user = auth()->user();
 
-    \Log::info('Login berhasil', [
-        'user_id' => $user->id,
-        'hasRole' => $user->hasRole('admin'),
-    ]);
-
-    if ($user->hasRole('admin')) {
-        $this->redirect(route('admin.dashboard'), navigate: true);
-    } else {
+    if (!$user->hasAnyRole(['admin', 'presdir', 'manager', 'purchasing', 'finance', 'warehouse', 'supplier'])) {
+        Auth::logout();
         $this->addError('login', 'Anda tidak memiliki akses.');
+        return;
     }
+
+    $this->redirect(route('admin.dashboard'), navigate: true);
 }
 }

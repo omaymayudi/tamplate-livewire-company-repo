@@ -95,10 +95,15 @@
                             @php $role = $user->roles->first(); @endphp
                             @if ($role)
                             <span class="badge badge-sm {{ match($role->name) {
-                                            'admin'  => 'badge-error',
-                                            'editor' => 'badge-warning',
-                                            default  => 'badge-ghost',
-                                        } }}">{{ ucfirst($role->name) }}</span>
+                                    'admin'      => 'badge-error',
+                                    'presdir'    => 'badge-purple',
+                                    'manager'    => 'badge-warning',
+                                    'purchasing' => 'badge-info',
+                                    'finance'    => 'badge-success',
+                                    'warehouse'  => 'badge-accent',
+                                    'supplier'   => 'badge-ghost',
+                                    default      => 'badge-ghost',
+                                } }}">{{ ucfirst($role->name) }}</span>
                             @else
                             <span class="text-xs text-base-content/30">No role</span>
                             @endif
