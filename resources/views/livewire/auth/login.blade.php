@@ -149,10 +149,16 @@
 
         {{-- Logo mobile only --}}
         <div class="flex items-center gap-2 lg:hidden">
-            <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-                <span class="text-primary-content font-black text-sm">P</span>
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center overflow-hidden">
+                @if ($company->logo_url)
+                <img src="{{ $company->logo_url }}" class="w-full h-full object-contain p-0.5" />
+                @else
+                <span class="text-primary-content font-black text-sm">
+                    {{ strtoupper(substr($company->name, 0, 1)) }}
+                </span>
+                @endif
             </div>
-            <span class="font-black text-base-content">Portfolio</span>
+            <span class="font-black text-base-content">{{ $company->name }}</span>
         </div>
 
         {{-- Form area --}}
