@@ -1,0 +1,25 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+    themes:
+        light --default,
+        dark --prefersdark,
+        mylight,
+        mydark;
+}
+
+@plugin "daisyui/theme" {
+    name: "mydark";
+    default: false;
+    color-scheme: dark;
+
+    --color-base-100: oklch(0.13 0.01 240); /* gray-950 */
+    --color-base-200: oklch(0.17 0.01 240); /* gray-900 */
+    --color-base-300: oklch(0.22 0.01 240); /* gray-800 */
+    --color-base-content: oklch(0.97 0 0); /* white */
+
+    --color-primary: oklch(0.72 0.17 162); /* emerald-400 */
+    --color-primary-content: oklch(0.13 0 0); /* near black */
+
+    --color-secondary: oklch(0.65 0.15 180); /* teal */
+    --color-secondary-content: oklch(0.13 0 0);
+}
