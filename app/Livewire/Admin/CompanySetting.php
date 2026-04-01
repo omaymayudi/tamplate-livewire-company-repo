@@ -18,6 +18,7 @@ class CompanySetting extends Component
     // ── Info Dasar ────────────────────────────────────────────────────────────
     public string  $name        = '';
     public ?string $tagline     = null;
+    public ?string $code        = null;
     public ?string $description = null;
     public ?string $email       = null;
     public ?string $phone       = null;
@@ -64,6 +65,7 @@ class CompanySetting extends Component
         return [
             'name'            => 'required|string|max:100',
             'tagline'         => 'nullable|string|max:150',
+            'code'            => 'nullable|string|size:3|uppercase|unique:companies,code',
             'description'     => 'nullable|string|max:500',
             'email'           => 'nullable|email|max:100',
             'phone'           => 'nullable|string|max:20',

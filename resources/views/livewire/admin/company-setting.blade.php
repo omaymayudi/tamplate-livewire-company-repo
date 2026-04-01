@@ -56,6 +56,7 @@
                             class="input input-bordered input-sm w-full" />
                     </div>
 
+
                     {{-- Email --}}
                     <div>
                         <label class="block text-xs font-semibold text-base-content/50 uppercase tracking-wide mb-1.5">
@@ -91,6 +92,17 @@
                         </label>
                         <input wire:model="city" type="text" placeholder="Jakarta"
                             class="input input-bordered input-sm w-full" />
+                    </div>
+                    {{-- code --}}
+                    <div>
+                        <label class="block text-xs font-semibold text-base-content/50 uppercase tracking-wide mb-1.5">
+                            Company Code
+                            <span class="normal-case font-normal text-base-content/30">(3 characters)</span>
+                        </label>
+                        <input wire:model="code" type="text" maxlength="3" placeholder="ABC"
+                            oninput="this.value = this.value.toUpperCase()" class="input input-bordered input-sm w-32 tracking-widest font-mono uppercase
+                                                                           @error('code') input-error @enderror" />
+                        @error('code') <p class="text-error text-xs mt-1">{{ $message }}</p> @enderror
                     </div>
 
                 </div>

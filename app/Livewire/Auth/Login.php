@@ -38,7 +38,7 @@ class Login extends Component
 
     if (!$user->hasAnyRole(['admin', 'presdir', 'manager', 'purchasing', 'finance', 'warehouse', 'supplier'])) {
         Auth::logout();
-        $this->addError('login', 'Anda tidak memiliki akses.');
+        $this->addError('login', 'You do not have access.');
         return;
     }
 

@@ -19,6 +19,7 @@ class CompanySeeder extends Seeder
                 // Info Dasar
                 'name'             => 'My Company',
                 'tagline'          => 'Building something great',
+                'code'             => 'MYC',
                 'description'      => 'Deskripsi singkat tentang perusahaan Anda.',
                 'email'            => 'hello@mycompany.com',
                 'phone'            => '+62 21 1234 5678',

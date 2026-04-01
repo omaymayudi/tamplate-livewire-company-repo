@@ -22,6 +22,8 @@
 
     {{-- Filter --}}
     <div class="flex flex-wrap gap-3 mb-4">
+
+        {{-- Search --}}
         <div class="relative flex-1 min-w-48">
             <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-base-content/30" fill="none"
                 stroke="currentColor" viewBox="0 0 24 24">
@@ -31,12 +33,22 @@
             <input wire:model.live.debounce.300ms="search" type="text" placeholder="Search name, email, username..."
                 class="input input-bordered input-sm w-full pl-9" />
         </div>
-        <select wire:model.live="roleFilter" class="select select-bordered select-sm w-40">
+
+        {{-- Filter Role --}}
+        <select wire:model.live="roleFilter" class="select select-bordered select-sm w-36">
             <option value="">All Roles</option>
             @foreach ($roles as $role)
             <option value="{{ $role->name }}">{{ ucfirst($role->name) }}</option>
             @endforeach
         </select>
+
+        {{-- Filter Status --}}
+        <select wire:model.live="statusFilter" class="select select-bordered select-sm w-36">
+            <option value="">All Status</option>
+            <option value="1">Active</option>
+            <option value="0">Inactive</option>
+        </select>
+
     </div>
 
     {{-- Table --}}

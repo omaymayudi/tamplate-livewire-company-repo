@@ -25,6 +25,7 @@ class UserManagement extends Component
     // ── Filters ───────────────────────────────────────────────────────────────
     public string $search     = '';
     public string $roleFilter = '';
+    public string $statusFilter = '';
 
     // ── Modal state ───────────────────────────────────────────────────────────
     public bool    $showModal = false;
@@ -61,6 +62,10 @@ class UserManagement extends Component
         $this->resetPage();
     }
 
+    public function updatingStatusFilter(): void
+    {
+        $this->resetPage();
+    }
     // ── Open modal (no $id = create, with $id = edit) ─────────────────────────
     public function openModal(?string $id = null): void
     {
@@ -281,6 +286,9 @@ class UserManagement extends Component
             ->when($this->roleFilter, fn($q) =>
                 $q->whereHas('roles', fn($q) => $q->where('name', $this->roleFilter))
             )
+            ->when($this->statusFilter !== '', fn($q) =>
+            $q->where('is_active', (bool) $this->statusFilter)
+)
             ->latest()
             ->paginate(10);
 
