@@ -65,7 +65,7 @@ class CompanySetting extends Component
         return [
             'name'            => 'required|string|max:100',
             'tagline'         => 'nullable|string|max:150',
-            'code'            => 'nullable|string|size:3|uppercase|unique:companies,code',
+            'code'            => 'nullable|string|size:3|uppercase',
             'description'     => 'nullable|string|max:500',
             'email'           => 'nullable|email|max:100',
             'phone'           => 'nullable|string|max:20',

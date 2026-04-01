@@ -33,7 +33,7 @@
                         </label>
                         <input wire:model="name" type="text"
                             class="input input-bordered input-sm w-full @error('name') input-error @enderror"
-                            placeholder="John Doe" />
+                            placeholder="John Doe" @unless(auth()->user()->hasRole('admin')) disabled @endunless/>
                         @error('name') <p class="text-error text-xs mt-1">{{ $message }}</p> @enderror
                     </div>
                     <div>
@@ -308,61 +308,9 @@
                 </div>
             </div>
 
-            <div class="border-t border-base-300"></div>
 
-            {{-- CV --}}
-            <div>
-                <p class="text-xs font-semibold uppercase tracking-widest text-base-content/40 mb-4">
-                    Curriculum Vitae (CV)
-                </p>
 
-                @if ($profile->cv)
-                <div class="flex items-center justify-between p-3 rounded-xl bg-base-200
-                                border border-base-300 mb-3">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-9 h-9 rounded-lg bg-error/10 flex items-center justify-center shrink-0">
-                            <svg class="w-5 h-5 text-error" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                            </svg>
-                        </div>
-                        <div class="min-w-0">
-                            <p class="text-sm font-semibold text-base-content">Current CV</p>
-                            <p class="text-xs text-base-content/40 truncate">
-                                {{ basename($profile->cv) }}
-                            </p>
-                        </div>
-                    </div>
-                    <div class="flex gap-2 shrink-0 ml-3">
-                        <a href="{{ $profile->cv_url }}" target="_blank" class="btn btn-ghost btn-xs gap-1.5">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
-                            View
-                        </a>
-                        <button wire:click="deleteCv" wire:confirm="Delete current CV?"
-                            class="btn btn-ghost btn-xs text-error gap-1.5">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                            </svg>
-                            Delete
-                        </button>
-                    </div>
-                </div>
-                @endif
 
-                <div class="space-y-1.5">
-                    <input type="file" wire:model="cvFile" accept=".pdf"
-                        class="file-input file-input-bordered file-input-sm w-full" />
-                    <p class="text-xs text-base-content/40">
-                        PDF only, max 5MB.
-                        @if ($profile->cv) Upload new file to replace current CV. @endif
-                    </p>
-                    @error('cvFile') <p class="text-error text-xs">{{ $message }}</p> @enderror
-                </div>
-            </div>
 
             {{-- Save Button --}}
             <div class="flex justify-end pt-2 border-t border-base-300">

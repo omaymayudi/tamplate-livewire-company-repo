@@ -37,8 +37,7 @@ return new class extends Migration
             $table->string('dribbble')->nullable();
             $table->string('behance')->nullable();
 
-            // CV
-            $table->string('cv')->nullable();
+
 
             $table->timestamps();
         });

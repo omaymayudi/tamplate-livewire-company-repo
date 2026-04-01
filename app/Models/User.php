@@ -11,6 +11,8 @@ use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 
+
+
 class User extends Authenticatable
 {
     use  HasFactory, Notifiable, HasRoles, SoftDeletes, HasUlids;
@@ -35,17 +37,6 @@ class User extends Authenticatable
         'is_active'         => 'boolean',
     ];
 
-    // ── Relations ─────────────────────────────────────────────────────────────
-
-
-
-    // Relasi lain (uncomment saat model dibuat)
-    // public function skills()      { return $this->hasMany(Skill::class); }
-    // public function projects()    { return $this->hasMany(Project::class); }
-    // public function experiences() { return $this->hasMany(Experience::class); }
-    // public function educations()  { return $this->hasMany(Education::class); }
-
-    // ── Accessors ─────────────────────────────────────────────────────────────
 
      public function profile()
     {

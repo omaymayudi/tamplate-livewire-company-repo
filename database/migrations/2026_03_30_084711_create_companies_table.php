@@ -17,7 +17,7 @@ return new class extends Migration
             // ── Info Dasar ────────────────────────────────
             $table->string('name');
             $table->string('tagline')->nullable();
-            $table->string('code')->nullable()->unique();
+            $table->string('code')->nullable();
             $table->text('description')->nullable();
             $table->string('email')->nullable();
             $table->string('phone')->nullable();

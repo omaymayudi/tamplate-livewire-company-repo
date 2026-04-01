@@ -2,7 +2,7 @@
 
 namespace App\Livewire\Admin;
 
-use App\Models\Profile;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
@@ -18,6 +18,8 @@ class ProfileSettings extends Component
 {
     use WithFileUploads;
 
+    public ?string $userId = null;
+
     // ── Account ───────────────────────────────────────────────────────────────
     public string $name                  = '';
     public string $username              = '';
@@ -31,7 +33,6 @@ class ProfileSettings extends Component
     public string $phone     = '';
     public string $bio       = '';
     public $avatarFile       = null;
-    public $cvFile           = null;
 
     // ── Address ───────────────────────────────────────────────────────────────
     public string $address     = '';
@@ -54,29 +55,30 @@ class ProfileSettings extends Component
 
     // ─────────────────────────────────────────────────────────────────────────
 
-    public function mount(): void
+    public function mount(?User $user = null): void
     {
-        $user    = Auth::user();
+        if ($user && $user->id !== Auth::id()) {
+            abort_unless(Auth::user()->hasRole('admin'), 403);
+        }
+
+        $user    = $user ?? Auth::user();
         $profile = $user->getOrCreateProfile();
 
-        // Account
+        $this->userId   = $user->id;
         $this->name     = $user->name;
         $this->username = $user->username ?? '';
         $this->email    = $user->email;
 
-        // Profile
         $this->job_title = $profile->job_title ?? '';
         $this->phone     = $profile->phone ?? '';
         $this->bio       = $profile->bio ?? '';
 
-        // Address
         $this->address     = $profile->address ?? '';
         $this->city        = $profile->city ?? '';
         $this->state       = $profile->state ?? '';
         $this->country     = $profile->country ?? '';
         $this->postal_code = $profile->postal_code ?? '';
 
-        // Social media
         $this->website   = $profile->website ?? '';
         $this->github    = $profile->github ?? '';
         $this->linkedin  = $profile->linkedin ?? '';
@@ -92,7 +94,7 @@ class ProfileSettings extends Component
     // ── Save Account ──────────────────────────────────────────────────────────
     public function saveAccount(): void
     {
-        $user = Auth::user();
+        $user = User::findOrFail($this->userId);
 
         $this->validate([
             'name'     => 'required|string|max:255',
@@ -127,11 +129,14 @@ class ProfileSettings extends Component
             'password.confirmed'        => 'Password confirmation does not match.',
         ]);
 
-        $user = Auth::user();
+        $user = User::findOrFail($this->userId);
 
-        if (!Hash::check($this->current_password, $user->password)) {
-            $this->addError('current_password', 'Current password is incorrect.');
-            return;
+        // Jika admin edit user lain, skip cek current_password
+        if ($user->id === Auth::id()) {
+            if (!Hash::check($this->current_password, $user->password)) {
+                $this->addError('current_password', 'Current password is incorrect.');
+                return;
+            }
         }
 
         $user->update(['password' => Hash::make($this->password)]);
@@ -165,40 +170,17 @@ class ProfileSettings extends Component
             'tiktok'      => 'nullable|url|max:255',
             'dribbble'    => 'nullable|url|max:255',
             'behance'     => 'nullable|url|max:255',
-            'avatarFile' => 'nullable|image|max:5120',
-            'cvFile'      => 'nullable|mimes:pdf|max:5120',
-        ], [
-            'website.url'      => 'Website must be a valid URL (include https://).',
-            'github.url'       => 'GitHub must be a valid URL.',
-            'linkedin.url'     => 'LinkedIn must be a valid URL.',
-            'twitter.url'      => 'Twitter must be a valid URL.',
-            'instagram.url'    => 'Instagram must be a valid URL.',
-            'youtube.url'      => 'YouTube must be a valid URL.',
-            'facebook.url'     => 'Facebook must be a valid URL.',
-            'tiktok.url'       => 'TikTok must be a valid URL.',
-            'dribbble.url'     => 'Dribbble must be a valid URL.',
-            'behance.url'      => 'Behance must be a valid URL.',
-            'avatarFile.image' => 'File must be an image.',
-            'avatarFile.max'   => 'Image must not exceed 1MB.',
-            'cvFile.mimes'     => 'CV must be a PDF file.',
-            'cvFile.max'       => 'CV must not exceed 5MB.',
+            'avatarFile'  => 'nullable|image|max:5120',
         ]);
 
-        $user    = Auth::user();
+        $user    = User::findOrFail($this->userId);
         $profile = $user->getOrCreateProfile();
 
-        // Handle avatar — tetap di tabel users
         if ($this->avatarFile) {
             if ($user->avatar) Storage::disk('public')->delete($user->avatar);
             $user->avatar = $this->avatarFile->store('avatars', 'public');
             $user->save();
-        }
-
-        // Handle CV
-        $cvPath = $profile->cv;
-        if ($this->cvFile) {
-            if ($cvPath) Storage::disk('public')->delete($cvPath);
-            $cvPath = $this->cvFile->store('cv', 'public');
+            $this->avatarFile = null;
         }
 
         $profile->update([
@@ -220,33 +202,16 @@ class ProfileSettings extends Component
             'tiktok'      => $this->tiktok,
             'dribbble'    => $this->dribbble,
             'behance'     => $this->behance,
-            'cv'          => $cvPath,
         ]);
 
-        $this->avatarFile = null;
-        $this->cvFile     = null;
-
         $this->dispatch('toast', message: 'Profile updated successfully.', type: 'success');
-    }
-
-    // ── Delete CV ─────────────────────────────────────────────────────────────
-    public function deleteCv(): void
-    {
-        $profile = Auth::user()->getOrCreateProfile();
-
-        if ($profile->cv) {
-            Storage::disk('public')->delete($profile->cv);
-            $profile->update(['cv' => null]);
-        }
-
-        $this->dispatch('toast', message: 'CV deleted.', type: 'warning');
     }
 
     // ─────────────────────────────────────────────────────────────────────────
 
     public function render()
     {
-        $user = Auth::user()->load('profile');
+        $user = User::findOrFail($this->userId)->load('profile');
 
         return view('livewire.admin.profile-settings', [
             'user'    => $user,

@@ -21,12 +21,15 @@ $allRoles = 'admin|presdir|manager|purchasing|finance|warehouse|supplier';
 Route::middleware(['auth', "role:{$allRoles}"])->prefix('admin')->name('admin.')->group(function () {
 
     Route::get('/dashboard', \App\Livewire\Admin\Dashboard::class)->name('dashboard');
-    Route::get('/profile', \App\Livewire\Admin\ProfileSettings::class)->name('profile');
 
-    // ── Master Data (admin only) ───────────────────────────────────────
+    // Profile — semua role bisa, tapi edit user lain hanya admin (dicek di mount())
+    Route::get('/profile/{user?}', \App\Livewire\Admin\ProfileSettings::class)->name('profile');
+
+    // ── Admin only ─────────────────────────────────────────────────────
     Route::middleware('role:admin')->group(function () {
         Route::get('/users', \App\Livewire\Admin\UserManagement::class)->name('users');
         Route::get('/settings/company', \App\Livewire\Admin\CompanySetting::class)->name('settings.company');
+        Route::get('/departments', \App\Livewire\Admin\DepartmentManagement::class)->name('departments');
     });
 
 });

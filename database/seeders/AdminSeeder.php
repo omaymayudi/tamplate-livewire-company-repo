@@ -12,7 +12,7 @@ class AdminSeeder extends Seeder
     public function run(): void
     {
         // ── Roles ─────────────────────────────────────────
-        $roles = ['admin', 'presdir', 'manager', 'purchasing', 'finance', 'warehouse', 'supplier'];
+        $roles = ['admin', 'presdir', 'manager', 'purchasing', 'finance', 'warehouse', 'vendor'];
 
         foreach ($roles as $role) {
             Role::firstOrCreate(['name' => $role, 'guard_name' => 'web']);
@@ -57,10 +57,10 @@ class AdminSeeder extends Seeder
                 'role'     => 'warehouse',
             ],
             [
-                'name'     => 'Supplier User',
-                'username' => 'supplier',
-                'email'    => 'supplier@company.com',
-                'role'     => 'supplier',
+                'name'     => 'Vendor User',
+                'username' => 'vendor',
+                'email'    => 'vendor@company.com',
+                'role'     => 'vendor',
             ],
         ];
 
